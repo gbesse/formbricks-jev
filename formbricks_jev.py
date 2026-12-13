@@ -43,8 +43,12 @@ def classify(body, headers, *, secret, db_path, question, client=None):
     if not claimed:
         raise RuntimeError('Webhook is already being processed')
     try:
-        judge = client or JevClient(question)
-        result = judge.decide(data.get('value_text'))
+        value = data.get('value_text')
+        if not isinstance(value,str) or not value.strip():
+            result = {'route':'review','probability':None,'state_sha256':None}
+        else:
+            judge = client or JevClient(question)
+            result = judge.decide(value)
         if result['route'] == 'failure':
             raise RuntimeError('Jev decision failed')
         with connect(db_path) as db:

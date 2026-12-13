@@ -67,3 +67,12 @@ ES: si Python no encuentra los certificados raíz, defina `SSL_CERT_FILE` con un
 Platform / Plateforme / Plataforma: [Formbricks Hub documentation](https://hub.formbricks.com/core-concepts/webhooks).
 
 MIT license. Community project; not an official Formbricks Hub integration.
+
+
+## Mise à jour / Update / Actualización
+
+Un retour vide est conservé pour revue avec le même mécanisme de déduplication, sans appel du juge.
+
+Record blank feedback for review without invoking the classifier.
+
+Registrar comentarios vacíos para revisión sin invocar el clasificador.
